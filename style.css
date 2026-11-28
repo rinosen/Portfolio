@@ -611,11 +611,12 @@ img {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: transform var(--duration-normal) var(--ease-apple), box-shadow var(--duration-normal) ease, border-color var(--duration-normal) ease;
+  translate: 0 0;
+  transition: translate var(--duration-normal) var(--ease-apple), box-shadow var(--duration-normal) ease, border-color var(--duration-normal) ease;
 }
 
 .story-card:hover {
-  transform: translateY(-4px);
+  translate: 0 -4px;
   border-color: var(--border-strong);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
 }
@@ -1390,6 +1391,10 @@ img {
     opacity: 0.45 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .story-card:hover {
+    translate: 0 0;
   }
 
   html {

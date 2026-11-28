@@ -217,11 +217,11 @@ function initHorizontalScroll() {
   // Hold centered panel briefly before unpinning
   tl.to({}, { duration: 0.2 });
 
-  const cards = track.querySelectorAll('.story-card');
-  cards.forEach((card, index) => {
+  const cardPanels = track.querySelectorAll('.h-panel-card, .h-panel-metrics');
+  cardPanels.forEach((panel, index) => {
     // First card is already visible with the intro panel
     if (index > 0) {
-      gsap.fromTo(card,
+      gsap.fromTo(panel,
         { opacity: 0.7, y: 24 },
         {
           opacity: 1,
@@ -229,7 +229,7 @@ function initHorizontalScroll() {
           duration: 0.8,
           ease: 'power2.out',
           scrollTrigger: {
-            trigger: card,
+            trigger: panel,
             containerAnimation: tl,
             start: 'left 92%',
             toggleActions: 'play none none reverse',
