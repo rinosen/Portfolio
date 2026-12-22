@@ -265,7 +265,7 @@
       <div class="projects-header">
         <span class="section-idx">02</span>
         <h2 class="section-title">Selected Work</h2>
-        <span class="section-count">05 Projects</span>
+        <span class="section-count">06 Projects</span>
       </div>
 
       <div class="projects-stack">
@@ -274,6 +274,77 @@
           <div class="project-card-inner">
             <div class="project-meta">
               <span class="project-num">01</span>
+              <span class="project-cat">Data Engineering &amp; Analytics · 2026</span>
+              <span class="project-role">Solo Project · Data Engineer</span>
+            </div>
+            <div class="project-title-row">
+              <h3 class="project-name">IHSG · Market Data ETL &amp; Volume Anomaly Screener</h3>
+              <a href="https://github.com/rinosen/ihsg-market-etl" target="_blank" rel="noopener noreferrer" class="project-repo-link" aria-label="View IHSG Market Data ETL repository on GitHub">
+                <span>GitHub</span>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+            <p class="project-desc">
+              Automated daily OHLCV pipeline for 10 liquid Indonesian Stock Exchange (IDX / .JK) equities. Stores raw JSON payloads in a date-partitioned Bronze layer for offline replay, validates records with 6 IDX-aware pandas data quality checks (separating public holidays from single-ticker gaps and monitoring ARA/ARB price caps), loads SQLite via idempotent ON CONFLICT upserts with PostgreSQL DDL parity, and runs post-close via GitHub Actions (17:30 WIB).
+            </p>
+            <div class="project-impact">
+              <span class="impact-label">Results</span>
+              <p>Backfilled 2,400 daily OHLCV records (1 year across 10 IDX tickers) with zero quarantined rows across 4 runs (backfill, incremental, replay) and 4/4 passing offline pytest suites. Flagged 170 volume and price anomalies across 5 signal classes using SQL window functions (LAG and rolling 20-trading-day frames excluding the current day to prevent baseline contamination), surfaced in a 3-tab Streamlit and Plotly dashboard.</p>
+            </div>
+
+            <div class="project-showcase" data-showcase="ihsg">
+              <div class="showcase-toolbar">
+                <div class="showcase-tabs" role="tablist" aria-label="IHSG Streamlit dashboard tabs">
+                  <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-slide="0"
+                    data-src="assets/ihsg/01_anomaly_screener.png"
+                    data-alt="Streamlit Tab 1: IHSG Volume and Price Anomaly Screener showing KPI strip with 10 tracked tickers and last ETL run SUCCESS, Plotly bar charts by signal type and ticker, and filtered anomaly table"
+                    data-title="Tab 1 · Volume &amp; Price Anomaly Screener"
+                    data-caption="Tab 1 — Filtered IDX anomaly screener with live Z-score and volume-ratio sliders, signal and ticker breakdown charts, and CSV export.">
+                    <span class="tab-num">01</span> Anomaly Screener
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="1"
+                    data-src="assets/ihsg/02_stock_detail_chart.png"
+                    data-alt="Streamlit Tab 2: Stock Detail and Charts for BBCA.JK showing dual-panel Plotly OHLC candlestick chart with color-coded anomaly markers above daily volume and 20-day rolling average baseline"
+                    data-title="Tab 2 · Stock Detail &amp; Dual-Panel Plotly Charts"
+                    data-caption="Tab 2 — BBCA.JK OHLC candlestick chart with flagged anomaly markers paired against daily volume and its 20-day rolling average.">
+                    <span class="tab-num">02</span> Stock Detail Charts
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="2"
+                    data-src="assets/ihsg/03_pipeline_health.png"
+                    data-alt="Streamlit Tab 3: Pipeline Health and Data Quality showing per-ticker data coverage across 10 IDX equities with 240 trading days each and recent etl_runs execution table"
+                    data-title="Tab 3 · Pipeline Health &amp; Data Quality Logs"
+                    data-caption="Tab 3 — Per-ticker date coverage (240 trading days each), etl_runs execution telemetry, and automated data_quality_logs audit table.">
+                    <span class="tab-num">03</span> Pipeline Health &amp; DQ
+                  </button>
+                </div>
+                <button type="button" class="showcase-expand-btn" aria-label="Expand IHSG Streamlit dashboard preview">
+                  <span>Expand</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M10 2.5H13.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5L6.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="showcase-stage" aria-label="Open full-size IHSG Streamlit dashboard view">
+                <img src="assets/ihsg/01_anomaly_screener.png"
+                  alt="Streamlit Tab 1: IHSG Volume and Price Anomaly Screener showing KPI strip with 10 tracked tickers and last ETL run SUCCESS, Plotly bar charts by signal type and ticker, and filtered anomaly table"
+                  class="showcase-img" width="1024" height="576" loading="lazy" decoding="async" />
+              </button>
+              <p class="showcase-caption">Tab 1 — Filtered IDX anomaly screener with live Z-score and volume-ratio sliders, signal and ticker breakdown charts, and CSV export.</p>
+            </div>
+
+            <div class="project-stack">
+              <span>Python</span><span>SQLite / PostgreSQL</span><span>SQL Window Functions</span>
+              <span>Pandas</span><span>Streamlit &amp; Plotly</span><span>GitHub Actions</span><span>pytest</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="data">
+          <div class="project-card-inner">
+            <div class="project-meta">
+              <span class="project-num">02</span>
               <span class="project-cat">Data Analytics &amp; BI · 2026</span>
               <span class="project-role">Solo Project · Data &amp; BI Analyst</span>
             </div>
@@ -344,7 +415,7 @@
         <article class="project-card" data-category="web">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">02</span>
+              <span class="project-num">03</span>
               <span class="project-cat">Full-Stack Web · Client 2026</span>
               <span class="project-role">Team of 5 · Full-Stack Contributor</span>
             </div>
@@ -368,7 +439,7 @@
         <article class="project-card" data-category="automation">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">03</span>
+              <span class="project-num">04</span>
               <span class="project-cat">Media Engineering &amp; Automation · 2026</span>
               <span class="project-role">Creator &amp; Core Engineer</span>
             </div>
@@ -393,7 +464,7 @@
         <article class="project-card" data-category="ai">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">04</span>
+              <span class="project-num">05</span>
               <span class="project-cat">Generative AI &amp; Agentic Workflow · 2026</span>
               <span class="project-role">Creator &amp; AI Engineer</span>
             </div>
@@ -418,7 +489,7 @@
         <article class="project-card" data-category="data">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">05</span>
+              <span class="project-num">06</span>
               <span class="project-cat">Data Science · Academic 2026</span>
               <span class="project-role">Lead Data Analyst</span>
             </div>
@@ -447,7 +518,7 @@
       <div class="skills-header">
         <span class="section-idx">03</span>
         <h2 class="section-title">Toolkit</h2>
-        <span class="section-count">38 Tools · 5 Disciplines</span>
+        <span class="section-count">44 Tools · 5 Disciplines</span>
       </div>
 
       <div class="skills-horizontal-wrap">
@@ -486,6 +557,8 @@
               <span class="highlight">Pandas</span>
               <span>NumPy</span>
               <span>Matplotlib</span>
+              <span class="highlight">ETL Pipelines</span>
+              <span class="highlight">Streamlit &amp; Plotly</span>
               <span class="highlight">Funnel &amp; Cohort Analysis</span>
               <span>RFM Segmentation</span>
               <span>K-Means Clustering</span>
@@ -501,9 +574,11 @@
             <h3 class="skill-group-name">Databases</h3>
             <div class="skill-pills">
               <span class="highlight">PostgreSQL</span>
+              <span>SQLite</span>
               <span class="highlight">MongoDB Atlas</span>
               <span class="highlight">MySQL</span>
               <span class="highlight">Star Schema Modeling</span>
+              <span class="highlight">SQL Window Functions</span>
               <span>Relational Schema</span>
               <span>Aggregation Pipelines</span>
               <span>Data Quality Checks</span>
@@ -517,6 +592,8 @@
               <span class="highlight">Power BI Desktop</span>
               <span>DBeaver</span>
               <span class="highlight">Git &amp; GitHub</span>
+              <span>GitHub Actions</span>
+              <span>pytest</span>
               <span>Postman</span>
               <span class="highlight">FFmpeg</span>
               <span>CapCut Desktop</span>
@@ -571,7 +648,7 @@
     </div>
   </footer>
 
-  <!-- Power BI Dashboard Lightbox -->
+  <!-- Project Dashboard Lightbox -->
   <div class="dashboard-lightbox" id="dashboard-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-backdrop" data-lightbox-close></div>
     <div class="lightbox-panel">

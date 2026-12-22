@@ -363,14 +363,8 @@ function runCounters(counters) {
 }
 
 function initProjectShowcase() {
-  const showcase = document.querySelector('[data-showcase="olist"]');
-  if (!showcase) return;
-
-  const tabs = Array.from(showcase.querySelectorAll('.showcase-tab'));
-  const stageBtn = showcase.querySelector('.showcase-stage');
-  const stageImg = showcase.querySelector('.showcase-img');
-  const captionEl = showcase.querySelector('.showcase-caption');
-  const expandBtn = showcase.querySelector('.showcase-expand-btn');
+  const showcases = Array.from(document.querySelectorAll('[data-showcase]'));
+  if (!showcases.length) return;
 
   const lightbox = document.getElementById('dashboard-lightbox');
   const lbImg = document.getElementById('lightbox-img');
@@ -381,71 +375,25 @@ function initProjectShowcase() {
   const lbNext = document.getElementById('lightbox-next');
   const lbClose = document.getElementById('lightbox-close');
 
-  let activeIndex = 0;
+  let activeController = null;
   let lastTrigger = null;
 
-  const slides = tabs.map(tab => ({
-    src: tab.dataset.src,
-    alt: tab.dataset.alt,
-    title: tab.dataset.title,
-    caption: tab.dataset.caption,
-  }));
-
-  function renderLightbox(index) {
-    if (!lightbox || lightbox.hidden) return;
-    const slide = slides[index];
+  function renderLightbox(controller) {
+    if (!lightbox || lightbox.hidden || !controller) return;
+    const slide = controller.getSlide();
     lbImg.src = slide.src;
     lbImg.alt = slide.alt;
     lbTitle.textContent = slide.title;
-    lbCounter.textContent = `${index + 1} / ${slides.length}`;
+    lbCounter.textContent = `${controller.getIndex() + 1} / ${controller.count()}`;
     lbCaption.textContent = slide.caption;
   }
 
-  function selectSlide(index) {
-    activeIndex = (index + slides.length) % slides.length;
-    const slide = slides[activeIndex];
-
-    tabs.forEach((tab, i) => {
-      const selected = i === activeIndex;
-      tab.classList.toggle('is-active', selected);
-      tab.setAttribute('aria-selected', String(selected));
-    });
-
-    if (stageImg) {
-      stageImg.classList.add('is-fading');
-      stageImg.src = slide.src;
-      stageImg.alt = slide.alt;
-      requestAnimationFrame(() => stageImg.classList.remove('is-fading'));
-    }
-    if (captionEl) {
-      captionEl.textContent = slide.caption;
-    }
-
-    renderLightbox(activeIndex);
-  }
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectSlide(i));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        const next = (i + 1) % tabs.length;
-        selectSlide(next);
-        tabs[next].focus();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        const prev = (i - 1 + tabs.length) % tabs.length;
-        selectSlide(prev);
-        tabs[prev].focus();
-      }
-    });
-  });
-
-  function openLightbox(trigger) {
+  function openLightbox(controller, trigger) {
     if (!lightbox) return;
-    lastTrigger = trigger || expandBtn;
+    activeController = controller;
+    lastTrigger = trigger;
     lightbox.hidden = false;
-    renderLightbox(activeIndex);
+    renderLightbox(activeController);
     document.documentElement.style.overflow = 'hidden';
     if (lbClose) lbClose.focus();
   }
@@ -455,13 +403,79 @@ function initProjectShowcase() {
     lightbox.hidden = true;
     document.documentElement.style.overflow = '';
     if (lastTrigger) lastTrigger.focus();
+    activeController = null;
   }
 
-  if (stageBtn) stageBtn.addEventListener('click', () => openLightbox(stageBtn));
-  if (expandBtn) expandBtn.addEventListener('click', () => openLightbox(expandBtn));
+  showcases.forEach((showcase) => {
+    const tabs = Array.from(showcase.querySelectorAll('.showcase-tab'));
+    const stageBtn = showcase.querySelector('.showcase-stage');
+    const stageImg = showcase.querySelector('.showcase-img');
+    const captionEl = showcase.querySelector('.showcase-caption');
+    const expandBtn = showcase.querySelector('.showcase-expand-btn');
+
+    let activeIndex = 0;
+
+    const slides = tabs.map(tab => ({
+      src: tab.dataset.src,
+      alt: tab.dataset.alt,
+      title: tab.dataset.title,
+      caption: tab.dataset.caption,
+    }));
+
+    const controller = {
+      getIndex: () => activeIndex,
+      count: () => slides.length,
+      getSlide: () => slides[activeIndex],
+      selectSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        const slide = slides[activeIndex];
+
+        tabs.forEach((tab, i) => {
+          const selected = i === activeIndex;
+          tab.classList.toggle('is-active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+        });
+
+        if (stageImg) {
+          stageImg.classList.add('is-fading');
+          stageImg.src = slide.src;
+          stageImg.alt = slide.alt;
+          requestAnimationFrame(() => stageImg.classList.remove('is-fading'));
+        }
+        if (captionEl) {
+          captionEl.textContent = slide.caption;
+        }
+
+        if (activeController === controller) {
+          renderLightbox(controller);
+        }
+      },
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => controller.selectSlide(i));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (i + 1) % tabs.length;
+          controller.selectSlide(next);
+          tabs[next].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (i - 1 + tabs.length) % tabs.length;
+          controller.selectSlide(prev);
+          tabs[prev].focus();
+        }
+      });
+    });
+
+    if (stageBtn) stageBtn.addEventListener('click', () => openLightbox(controller, stageBtn));
+    if (expandBtn) expandBtn.addEventListener('click', () => openLightbox(controller, expandBtn));
+  });
+
   if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lbPrev) lbPrev.addEventListener('click', () => selectSlide(activeIndex - 1));
-  if (lbNext) lbNext.addEventListener('click', () => selectSlide(activeIndex + 1));
+  if (lbPrev) lbPrev.addEventListener('click', () => activeController && activeController.selectSlide(activeController.getIndex() - 1));
+  if (lbNext) lbNext.addEventListener('click', () => activeController && activeController.selectSlide(activeController.getIndex() + 1));
 
   if (lightbox) {
     lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
@@ -470,16 +484,16 @@ function initProjectShowcase() {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (!lightbox || lightbox.hidden) return;
+    if (!lightbox || lightbox.hidden || !activeController) return;
     if (e.key === 'Escape') {
       e.preventDefault();
       closeLightbox();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      selectSlide(activeIndex + 1);
+      activeController.selectSlide(activeController.getIndex() + 1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      selectSlide(activeIndex - 1);
+      activeController.selectSlide(activeController.getIndex() - 1);
     }
   });
 }
