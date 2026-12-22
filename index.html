@@ -244,9 +244,9 @@
                 <span class="metric-label">Short-Form Videos Delivered</span>
               </div>
               <div class="metric-box">
-                <span class="metric-val counter" data-target="60">0</span>
-                <span class="metric-unit">%</span>
-                <span class="metric-label">Dimensionality Reduction via PCA</span>
+                <span class="metric-val counter" data-target="99.4" data-decimals="1">0</span>
+                <span class="metric-unit">K Orders</span>
+                <span class="metric-label">Modeled in PostgreSQL &amp; Power BI</span>
               </div>
               <div class="metric-box">
                 <span class="metric-val">&lt;12</span>
@@ -265,15 +265,86 @@
       <div class="projects-header">
         <span class="section-idx">02</span>
         <h2 class="section-title">Selected Work</h2>
-        <span class="section-count">04 Projects</span>
+        <span class="section-count">05 Projects</span>
       </div>
 
       <div class="projects-stack">
 
-        <article class="project-card" data-category="web">
+        <article class="project-card" data-category="data">
           <div class="project-card-inner">
             <div class="project-meta">
               <span class="project-num">01</span>
+              <span class="project-cat">Data Analytics &amp; BI · 2026</span>
+              <span class="project-role">Solo Project · Data &amp; BI Analyst</span>
+            </div>
+            <div class="project-title-row">
+              <h3 class="project-name">Olist · E-Commerce Retention &amp; Fulfillment Analytics</h3>
+              <a href="https://github.com/rinosen/olist-retention-funnel-analytics" target="_blank" rel="noopener noreferrer" class="project-repo-link" aria-label="View Olist Retention and Fulfillment Analytics repository on GitHub">
+                <span>GitHub</span>
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+            <p class="project-desc">
+              Modeled 9 relational Olist CSVs (99,441 orders, 96,096 unique customers, R$16.0M total payment value) into a PostgreSQL star schema with 2 fact tables and 4 dimensions, resolving join fan-out and customer ID duplication across 11/11 SQL data quality checks. Built a 3-page Power BI Desktop dashboard over 6 pre-aggregated reporting views to analyze funnel drop-off, cohorts, RFM segments, and delivery delays.
+            </p>
+            <div class="project-impact">
+              <span class="impact-label">Findings</span>
+              <p>Repeat purchase rate was 3.00% (0.48% weighted month-1 retention), while high-value one-time buyers accounted for 68.27% of delivered revenue (R$10.53M). Late deliveries (6,534 orders, R$1.15M GMV) came mainly from cross-state carrier transit (8.06% late vs. 4.52% same-state; 9.18 vs. 3.62 median transit days), with average review scores dropping from 4.29 on time to 1.70 at 8+ days late (observational).</p>
+            </div>
+
+            <div class="project-showcase" data-showcase="olist">
+              <div class="showcase-toolbar">
+                <div class="showcase-tabs" role="tablist" aria-label="Olist Power BI dashboard pages">
+                  <button type="button" class="showcase-tab is-active" role="tab" aria-selected="true" data-slide="0"
+                    data-src="assets/olist/01_overview_funnel.png"
+                    data-alt="Power BI Page 1: Overview and fulfillment funnel showing R$15.42M delivered GMV, 96K delivered orders, 93.23% on-time rate, 4.16 average review score, monthly GMV trend, 6-stage order funnel, and non-delivered status counts"
+                    data-title="Page 1 · Executive Overview &amp; Fulfillment Funnel"
+                    data-caption="Page 1 — R$15.42M delivered GMV, 96K delivered orders, 93.23% on-time rate, 4.16 avg review, and 6-stage fulfillment funnel.">
+                    <span class="tab-num">01</span> Overview &amp; Funnel
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="1"
+                    data-src="assets/olist/02_retention_rfm.png"
+                    data-alt="Power BI Page 2: Retention and RFM showing 3.00% repeat buyer rate, monthly cohort retention heatmap from 2016-10 to 2018-07, and RFM segment comparison with CRM actions"
+                    data-title="Page 2 · Cohort Retention &amp; RFM Segments"
+                    data-caption="Page 2 — 3.00% repeat buyer rate, monthly cohort retention heatmap (2016–2018), and 6 RFM segments with follow-up CRM actions.">
+                    <span class="tab-num">02</span> Retention &amp; RFM
+                  </button>
+                  <button type="button" class="showcase-tab" role="tab" aria-selected="false" data-slide="2"
+                    data-src="assets/olist/03_delivery_delay_impact.png"
+                    data-alt="Power BI Page 3: Delivery delay root cause and impact showing R$1.15M late GMV, cross-state vs same-state handling and transit days, delay bucket review drop, and state excess late GMV exposure"
+                    data-title="Page 3 · Delivery Delay Root Cause &amp; Impact"
+                    data-caption="Page 3 — Cross-state vs. same-state handling/transit split, delay-bucket review score drop, and state excess late GMV exposure.">
+                    <span class="tab-num">03</span> Delivery Delays
+                  </button>
+                </div>
+                <button type="button" class="showcase-expand-btn" aria-label="Expand Power BI dashboard preview">
+                  <span>Expand</span>
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M10 2.5H13.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5L6.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="showcase-stage" aria-label="Open full-size Power BI dashboard view">
+                <img src="assets/olist/01_overview_funnel.png"
+                  alt="Power BI Page 1: Overview and fulfillment funnel showing R$15.42M delivered GMV, 96K delivered orders, 93.23% on-time rate, 4.16 average review score, monthly GMV trend, 6-stage order funnel, and non-delivered status counts"
+                  class="showcase-img" width="1920" height="1080" loading="lazy" decoding="async" />
+              </button>
+              <p class="showcase-caption">Page 1 — R$15.42M delivered GMV, 96K delivered orders, 93.23% on-time rate, 4.16 avg review, and 6-stage fulfillment funnel.</p>
+            </div>
+
+            <div class="project-stack">
+              <span>PostgreSQL</span><span>SQL</span><span>Star Schema</span>
+              <span>Power BI Desktop</span><span>Cohort &amp; Funnel</span><span>RFM Segmentation</span><span>Data Quality QA</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div class="project-card-inner">
+            <div class="project-meta">
+              <span class="project-num">02</span>
               <span class="project-cat">Full-Stack Web · Client 2026</span>
               <span class="project-role">Team of 5 · Full-Stack Contributor</span>
             </div>
@@ -297,7 +368,7 @@
         <article class="project-card" data-category="automation">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">02</span>
+              <span class="project-num">03</span>
               <span class="project-cat">Media Engineering &amp; Automation · 2026</span>
               <span class="project-role">Creator &amp; Core Engineer</span>
             </div>
@@ -322,7 +393,7 @@
         <article class="project-card" data-category="ai">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">03</span>
+              <span class="project-num">04</span>
               <span class="project-cat">Generative AI &amp; Agentic Workflow · 2026</span>
               <span class="project-role">Creator &amp; AI Engineer</span>
             </div>
@@ -347,7 +418,7 @@
         <article class="project-card" data-category="data">
           <div class="project-card-inner">
             <div class="project-meta">
-              <span class="project-num">04</span>
+              <span class="project-num">05</span>
               <span class="project-cat">Data Science · Academic 2026</span>
               <span class="project-role">Lead Data Analyst</span>
             </div>
@@ -376,7 +447,7 @@
       <div class="skills-header">
         <span class="section-idx">03</span>
         <h2 class="section-title">Toolkit</h2>
-        <span class="section-count">31 Tools · 5 Disciplines</span>
+        <span class="section-count">38 Tools · 5 Disciplines</span>
       </div>
 
       <div class="skills-horizontal-wrap">
@@ -415,6 +486,8 @@
               <span class="highlight">Pandas</span>
               <span>NumPy</span>
               <span>Matplotlib</span>
+              <span class="highlight">Funnel &amp; Cohort Analysis</span>
+              <span>RFM Segmentation</span>
               <span>K-Means Clustering</span>
               <span>PCA</span>
               <span class="highlight">Scikit-learn</span>
@@ -427,10 +500,13 @@
             <span class="skill-group-idx">04</span>
             <h3 class="skill-group-name">Databases</h3>
             <div class="skill-pills">
+              <span class="highlight">PostgreSQL</span>
               <span class="highlight">MongoDB Atlas</span>
               <span class="highlight">MySQL</span>
+              <span class="highlight">Star Schema Modeling</span>
               <span>Relational Schema</span>
               <span>Aggregation Pipelines</span>
+              <span>Data Quality Checks</span>
             </div>
           </div>
 
@@ -438,6 +514,8 @@
             <span class="skill-group-idx">05</span>
             <h3 class="skill-group-name">Tools &amp; Production</h3>
             <div class="skill-pills">
+              <span class="highlight">Power BI Desktop</span>
+              <span>DBeaver</span>
               <span class="highlight">Git &amp; GitHub</span>
               <span>Postman</span>
               <span class="highlight">FFmpeg</span>
@@ -492,6 +570,40 @@
       <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑ Top</button>
     </div>
   </footer>
+
+  <!-- Power BI Dashboard Lightbox -->
+  <div class="dashboard-lightbox" id="dashboard-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 3</span>
+          <h3 class="lightbox-title" id="lightbox-title">Page 1 · Executive Overview &amp; Fulfillment Funnel</h3>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-icon-btn" id="lightbox-prev" aria-label="Previous dashboard page">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="lightbox-icon-btn" id="lightbox-next" aria-label="Next dashboard page">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button type="button" class="lightbox-icon-btn lightbox-close-btn" id="lightbox-close" aria-label="Close dashboard preview">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img src="assets/olist/01_overview_funnel.png" alt="Power BI Page 1: Overview and fulfillment funnel" id="lightbox-img" width="1920" height="1080" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
